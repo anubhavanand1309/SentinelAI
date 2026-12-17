@@ -1,0 +1,117 @@
+195,118 windows; Tue-Fri: 149,501 (1,006 attack windows)
+
+=== RULES: thresholds from Monday benign windows, swept over the quantile ===
+
+-- quantile 0.99 --
+            rule         feature  threshold  benign_windows_flagged false_alarm_rate
+     login_flood   n_login_flows       10.0                       9            0.01%
+      port_sweep     n_low_ports       10.0                      22            0.01%
+target_hammering max_same_target      153.0                    1562            1.05%
+      flow_flood         n_flows      276.0                    1311            0.88%
+       web_flood     n_web_flows      143.0                    1056            0.71%
+detection rate per attack (share of its windows the rule flags):
+                    attack  windows login_flood port_sweep target_hammering flow_flood web_flood
+                       Bot      648          0%         0%               5%         5%        3%
+                      DDoS       22          0%         0%              95%       100%       95%
+             DoS GoldenEye        8          0%         0%             100%       100%      100%
+                  DoS Hulk       21          0%         0%              90%        86%       90%
+          DoS Slowhttptest       19          0%         0%              32%        32%       37%
+             DoS slowloris       27          0%         0%              81%        33%       81%
+               FTP-Patator       64         97%         0%               0%         0%        0%
+                Heartbleed       11          0%         0%               0%         0%        0%
+              Infiltration       28         18%        57%              11%        57%       11%
+                  PortScan       27         56%        41%               0%        41%        7%
+               SSH-Patator       63        100%         0%               0%         0%        0%
+  Web Attack - Brute Force       44          0%         0%               0%         0%        0%
+Web Attack - Sql Injection        3          0%         0%               0%         0%        0%
+          Web Attack - XSS       21          0%         0%               0%         0%        0%
+
+-- quantile 0.995 --
+            rule         feature  threshold  benign_windows_flagged false_alarm_rate
+     login_flood   n_login_flows       10.0                       9            0.01%
+      port_sweep     n_low_ports       10.0                      22            0.01%
+target_hammering max_same_target      237.9                     764            0.51%
+      flow_flood         n_flows      410.8                     692            0.47%
+       web_flood     n_web_flows      229.0                     465            0.31%
+detection rate per attack (share of its windows the rule flags):
+                    attack  windows login_flood port_sweep target_hammering flow_flood web_flood
+                       Bot      648          0%         0%               3%         2%        1%
+                      DDoS       22          0%         0%              95%       100%       95%
+             DoS GoldenEye        8          0%         0%             100%        88%      100%
+                  DoS Hulk       21          0%         0%              86%        86%       86%
+          DoS Slowhttptest       19          0%         0%              32%        26%       32%
+             DoS slowloris       27          0%         0%              56%         0%       56%
+               FTP-Patator       64         97%         0%               0%         0%        0%
+                Heartbleed       11          0%         0%               0%         0%        0%
+              Infiltration       28         18%        57%               7%        57%        4%
+                  PortScan       27         56%        41%               0%        41%        0%
+               SSH-Patator       63        100%         0%               0%         0%        0%
+  Web Attack - Brute Force       44          0%         0%               0%         0%        0%
+Web Attack - Sql Injection        3          0%         0%               0%         0%        0%
+          Web Attack - XSS       21          0%         0%               0%         0%        0%
+
+-- quantile 0.999 --
+            rule         feature  threshold  benign_windows_flagged false_alarm_rate
+     login_flood   n_login_flows       10.0                       9            0.01%
+      port_sweep     n_low_ports       10.0                      22            0.01%
+target_hammering max_same_target      436.9                     144            0.10%
+      flow_flood         n_flows      764.8                     152            0.10%
+       web_flood     n_web_flows      409.4                      91            0.06%
+detection rate per attack (share of its windows the rule flags):
+                    attack  windows login_flood port_sweep target_hammering flow_flood web_flood
+                       Bot      648          0%         0%               0%         0%        0%
+                      DDoS       22          0%         0%              95%       100%       95%
+             DoS GoldenEye        8          0%         0%              88%        75%       88%
+                  DoS Hulk       21          0%         0%              86%        86%       86%
+          DoS Slowhttptest       19          0%         0%              26%        21%       26%
+             DoS slowloris       27          0%         0%               0%         0%        0%
+               FTP-Patator       64         97%         0%               0%         0%        0%
+                Heartbleed       11          0%         0%               0%         0%        0%
+              Infiltration       28         18%        57%               7%        57%        0%
+                  PortScan       27         56%        41%               0%        41%        0%
+               SSH-Patator       63        100%         0%               0%         0%        0%
+  Web Attack - Brute Force       44          0%         0%               0%         0%        0%
+Web Attack - Sql Injection        3          0%         0%               0%         0%        0%
+          Web Attack - XSS       21          0%         0%               0%         0%        0%
+
+=== RANDOM FOREST, leave-one-day-out (each day scored by a model that never saw it) ===
+  scored 2017-07-04 with a model trained on the other 156,919 windows
+  scored 2017-07-05 with a model trained on the other 155,856 windows
+  scored 2017-07-06 with a model trained on the other 158,361 windows
+  scored 2017-07-07 with a model trained on the other 159,835 windows
+
+=== EACH DETECTOR AND THE UNION, Tue-Fri (rules at quantile 0.999) ===
+     detector  false_alarms false_alarm_rate  precision  recall  recall_without_Bot    F1
+    isolation          1573            1.06%      0.083   0.141               0.288 0.104
+random_forest            42            0.03%      0.506   0.043               0.120 0.079
+        rules           232            0.16%      0.476   0.210               0.584 0.291
+        UNION          1618            1.09%      0.145   0.273               0.659 0.190
+
+(recall is dominated by Bot: about 65% of all attack windows. See the per-attack table.)
+
+=== PER-ATTACK DETECTION RATE (share of that attack's windows flagged) ===
+                    attack  windows isolation random_forest rules UNION
+                       Bot      648        6%            0%    0%    6%
+                      DDoS       22      100%           91%  100%  100%
+             DoS GoldenEye        8      100%           75%   88%  100%
+                  DoS Hulk       21       86%           62%   86%   86%
+          DoS Slowhttptest       19       32%            0%   26%   32%
+             DoS slowloris       27       74%            7%    0%   78%
+               FTP-Patator       64        2%            2%   97%   98%
+                Heartbleed       11        0%            0%    0%    0%
+              Infiltration       28       64%            0%   57%   64%
+                  PortScan       27       37%            4%   59%   63%
+               SSH-Patator       63        0%            0%  100%  100%
+  Web Attack - Brute Force       44        0%            0%    0%    0%
+Web Attack - Sql Injection        3        0%            0%    0%    0%
+          Web Attack - XSS       21        0%            0%    0%    0%
+
+=== UNION: alarms per day ===
+       day  benign_windows  false_alarms  attack_windows  attack_alarmed
+2017-07-04           38072           418             127             126
+2017-07-05           39176           419              86              53
+2017-07-06           36661           438              96              18
+2017-07-07           34586           343             697              78
+
+REMINDER: the detectors and rules were designed after seeing Tue-Fri results.
+Treat these numbers as optimistic until they are checked on a dataset never used here.

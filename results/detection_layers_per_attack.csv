@@ -1,0 +1,15 @@
+attack,windows,isolation,random_forest,rules,UNION
+Bot,648,6%,0%,0%,6%
+DDoS,22,100%,91%,100%,100%
+DoS GoldenEye,8,100%,75%,88%,100%
+DoS Hulk,21,86%,62%,86%,86%
+DoS Slowhttptest,19,32%,0%,26%,32%
+DoS slowloris,27,74%,7%,0%,78%
+FTP-Patator,64,2%,2%,97%,98%
+Heartbleed,11,0%,0%,0%,0%
+Infiltration,28,64%,0%,57%,64%
+PortScan,27,37%,4%,59%,63%
+SSH-Patator,63,0%,0%,100%,100%
+Web Attack - Brute Force,44,0%,0%,0%,0%
+Web Attack - Sql Injection,3,0%,0%,0%,0%
+Web Attack - XSS,21,0%,0%,0%,0%

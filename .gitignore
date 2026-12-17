@@ -1,0 +1,9 @@
+# raw and processed data are too big for GitHub; the README explains how to recreate them
+CIC-IDS2017/
+data/
+*.parquet
+
+# Python
+.venv/
+__pycache__/
+*.pyc

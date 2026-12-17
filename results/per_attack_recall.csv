@@ -1,0 +1,15 @@
+attack,flows,isolation_forest,random_forest
+Bot,1948,0.6%,0.0%
+DDoS,128014,15.6%,63.5%
+DoS GoldenEye,10286,0.0%,(attack seen in RF training)
+DoS Hulk,172846,66.6%,(attack seen in RF training)
+DoS Slowhttptest,5228,1.0%,(attack seen in RF training)
+DoS slowloris,5385,19.3%,(attack seen in RF training)
+FTP-Patator,5931,0.0%,(attack seen in RF training)
+Heartbleed,11,100.0%,(attack seen in RF training)
+Infiltration,36,41.7%,0.0%
+PortScan,90694,0.0%,0.3%
+SSH-Patator,3219,0.0%,(attack seen in RF training)
+Web Attack - Brute Force,1470,0.0%,76.1%
+Web Attack - Sql Injection,21,0.0%,19.0%
+Web Attack - XSS,652,2.5%,83.1%

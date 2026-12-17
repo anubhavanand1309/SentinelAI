@@ -1,0 +1,49 @@
+loaded 2,827,677 rows x 84 columns
+
+=== 1. TIMESTAMP FIX ===
+failed to parse: 0
+rows per hour of day AFTER the fix (capture should run about 08:00-17:00):
+Timestamp
+8      16552
+9     330426
+10    561726
+11    314974
+12    133504
+13    236314
+14    433906
+15    396592
+16    394129
+17      9554
+
+=== 2. CHECK AGAINST THE OFFICIAL ATTACK SCHEDULE ===
+attack                           rows  first flow          last flow            in window
+FTP-Patator                      7935  2017-07-04 09:17:00 2017-07-04 10:30:00    100.0%
+SSH-Patator                      5897  2017-07-04 14:09:00 2017-07-04 15:11:00    100.0%
+DoS slowloris                    5796  2017-07-05 09:01:00 2017-07-05 14:25:00     99.9%
+DoS Slowhttptest                 5499  2017-07-05 10:15:00 2017-07-05 10:37:00    100.0%
+DoS Hulk                       230123  2017-07-05 10:43:00 2017-07-05 11:07:00    100.0%
+DoS GoldenEye                   10293  2017-07-05 11:10:00 2017-07-05 11:19:00    100.0%
+Heartbleed                         11  2017-07-05 15:12:00 2017-07-05 15:32:00    100.0%
+Web Attack - Brute Force         1507  2017-07-06 09:15:00 2017-07-06 10:00:00    100.0%
+Web Attack - XSS                  652  2017-07-06 10:15:00 2017-07-06 10:35:00    100.0%
+Web Attack - Sql Injection         21  2017-07-06 10:40:00 2017-07-06 10:42:00    100.0%
+Infiltration                       36  2017-07-06 14:19:00 2017-07-06 15:45:00    100.0%
+Bot                              1956  2017-07-07 09:34:00 2017-07-07 12:59:00     78.0%
+PortScan                       158804  2017-07-07 13:05:00 2017-07-07 15:23:00    100.0%
+DDoS                           128025  2017-07-07 15:56:00 2017-07-07 16:16:00    100.0%
+
+('in window' = share of that attack's flows inside the published time window +/- 15 min)
+
+=== 3. DATA QUALITY (reported only, nothing dropped) ===
+numeric feature columns: 76
+
+columns containing inf: 0
+
+columns containing NaN: 0
+
+constant columns (one value everywhere): ['Bwd PSH Flags', 'Bwd URG Flags', 'Fwd Avg Bytes/Bulk', 'Fwd Avg Packets/Bulk', 'Fwd Avg Bulk Rate', 'Bwd Avg Bytes/Bulk', 'Bwd Avg Packets/Bulk', 'Bwd Avg Bulk Rate']
+
+exact duplicate rows (same features and label): 594,109 (21.01%)
+
+=== 4. SAVE ===
+saved data\processed\flows_clean.parquet  (359 MB)

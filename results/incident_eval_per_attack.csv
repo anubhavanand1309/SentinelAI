@@ -1,0 +1,15 @@
+attack_label,episodes,detected,attack_windows,alarmed_windows,median_delay_min,window_recall
+Bot,8,7,648,39.0,1.0,6%
+DDoS,2,2,22,22.0,0.0,100%
+DoS GoldenEye,1,1,8,8.0,0.0,100%
+DoS Hulk,1,1,21,18.0,0.0,86%
+DoS Slowhttptest,1,1,19,6.0,0.0,32%
+DoS slowloris,1,1,27,21.0,0.0,78%
+FTP-Patator,1,1,64,63.0,2.0,98%
+Heartbleed,1,0,11,0.0,,0%
+Infiltration,1,1,28,18.0,13.0,64%
+PortScan,1,1,27,17.0,47.0,63%
+SSH-Patator,1,1,63,63.0,0.0,100%
+Web Attack - Brute Force,1,0,44,0.0,,0%
+Web Attack - Sql Injection,1,0,3,0.0,,0%
+Web Attack - XSS,1,0,21,0.0,,0%

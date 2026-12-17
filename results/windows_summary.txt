@@ -1,0 +1,51 @@
+loaded 2,827,677 flows
+aggregating (this takes a minute or two)...
+
+=== WINDOWS ===
+windows (source IP x minute): 195,118
+windows containing at least one attack flow: 1,006
+
+windows per day:
+            windows  attack_windows
+day                                
+2017-07-03    45617               0
+2017-07-04    38199             127
+2017-07-05    39262              86
+2017-07-06    36757              96
+2017-07-07    35283             697
+
+attack windows per attack label (a window is labelled by its most common attack):
+attack_label
+Bot                           648
+FTP-Patator                    64
+SSH-Patator                    63
+Web Attack - Brute Force       44
+Infiltration                   28
+DoS slowloris                  27
+PortScan                       27
+DDoS                           22
+DoS Hulk                       21
+Web Attack - XSS               21
+DoS Slowhttptest               19
+Heartbleed                     11
+DoS GoldenEye                   8
+Web Attack - Sql Injection      3
+
+top source IPs among attack windows:
+source_ip
+172.16.0.1        329
+192.168.10.8      154
+192.168.10.15     147
+192.168.10.9      114
+192.168.10.14     101
+192.168.10.5       97
+205.174.165.73     59
+192.168.10.12       2
+192.168.10.17       2
+192.168.10.50       1
+
+How different do scans look? median of key features, benign vs attack windows:
+           n_flows  n_dst_ports  n_dst_ips  max_same_target  share_no_reply
+is_attack                                                                  
+0              1.0          1.0        1.0              1.0        0.038462
+1             18.0          3.0        2.0              7.0             0.0

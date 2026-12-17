@@ -1,0 +1,55 @@
+alarm threshold (smallest alarmed score): 0.6939
+benign p99 from Monday: n_flows 276.0, n_dst_ports 15.0, max_same_target 153.0
+
+=== WHAT EACH ATTACK LOOKS LIKE, PER WINDOW ===
+                    attack  windows  median_flows attack_share n_flows>p99 ports>p99 same_target>p99 n_login_flows>p99 n_web_flows>p99 n_low_ports>p99  median_score alarmed
+                       Bot      648           8.0          25%          5%        3%              5%                2%              3%              2%         0.494      6%
+                      DDoS       22        6383.5         100%        100%        5%             95%                0%             95%              0%         0.754    100%
+             DoS GoldenEye        8        1253.0          99%        100%       75%            100%                0%            100%              0%         0.742    100%
+                  DoS Hulk       21       12409.0         100%         86%        5%             90%                0%             90%              0%         0.769     86%
+          DoS Slowhttptest       19          91.0          78%         32%       68%             32%                0%             37%              0%         0.649     32%
+             DoS slowloris       27         256.0          97%         33%       30%             81%                0%             81%              0%         0.712     74%
+               FTP-Patator       64         130.5         100%          0%        0%              0%               97%              0%              0%         0.686      2%
+                Heartbleed       11           1.0         100%          0%        0%              0%                0%              0%              0%         0.694      0%
+              Infiltration       28         997.5           0%         57%       61%             11%               54%             11%             64%         0.710     64%
+                  PortScan       27          62.0         100%         41%       41%              0%               67%              7%             41%         0.629     37%
+               SSH-Patator       63          98.0         100%          0%        2%              0%              100%              0%              0%         0.676      0%
+  Web Attack - Brute Force       44          39.0         100%          0%        0%              0%                0%              0%              0%         0.593      0%
+Web Attack - Sql Injection        3           8.0         100%          0%        0%              0%                0%              0%              0%         0.475      0%
+          Web Attack - XSS       21          33.0         100%          0%        0%              0%                0%              0%              0%         0.571      0%
+
+=== TOP SOURCE IPs PER ATTACK (windows) ===
+Bot                         192.168.10.15 (147), 192.168.10.8 (126), 192.168.10.9 (114)
+DDoS                        172.16.0.1 (21), 192.168.10.50 (1)
+DoS GoldenEye               172.16.0.1 (8)
+DoS Hulk                    172.16.0.1 (21)
+DoS Slowhttptest            172.16.0.1 (19)
+DoS slowloris               172.16.0.1 (27)
+FTP-Patator                 172.16.0.1 (64)
+Heartbleed                  172.16.0.1 (11)
+Infiltration                192.168.10.8 (28)
+PortScan                    172.16.0.1 (27)
+SSH-Patator                 172.16.0.1 (63)
+Web Attack - Brute Force    172.16.0.1 (44)
+Web Attack - Sql Injection  172.16.0.1 (3)
+Web Attack - XSS            172.16.0.1 (21)
+
+=== BENIGN TRAFFIC FROM THE SAME SOURCE IPs ===
+172.16.0.1       attack windows   329   benign windows   189
+192.168.10.8     attack windows   154   benign windows  1488
+192.168.10.15    attack windows   147   benign windows  1583
+192.168.10.9     attack windows   114   benign windows  1533
+192.168.10.14    attack windows   101   benign windows  1624
+192.168.10.5     attack windows    97   benign windows  1573
+205.174.165.73   attack windows    59   benign windows     7
+192.168.10.12    attack windows     2   benign windows  1799
+
+=== ARE THE MISSED ATTACK WINDOWS ALREADY INSIDE THE NORMAL RANGE? ===
+missed attack windows: 864 of 1,006
+median of missed attack windows vs benign Monday windows:
+                 missed_attack  benign_monday_median  benign_monday_p99
+n_flows                  12.00                  1.00             276.00
+n_dst_ports               3.00                  1.00              15.00
+max_same_target           4.00                  1.00             153.00
+share_no_reply            0.00                  0.03               1.00
+mean_duration       4488882.37                 66.00        43226099.34

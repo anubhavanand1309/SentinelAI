@@ -1,0 +1,10 @@
+CIC-IDS2017/
+data/
+results/
+docs/
+tools/
+.git
+.venv/
+__pycache__/
+*.parquet
+*.csv

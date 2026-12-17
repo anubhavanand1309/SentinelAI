@@ -1,0 +1,47 @@
+=== 1. SHAPE ===
+rows: 2,827,677   columns: 5
+
+=== 2. LABEL COUNTS ===
+attack_label
+BENIGN                        2271122
+DoS Hulk                       230123
+PortScan                       158804
+DDoS                           128025
+DoS GoldenEye                   10293
+FTP-Patator                      7935
+SSH-Patator                      5897
+DoS slowloris                    5796
+DoS Slowhttptest                 5499
+Bot                              1956
+Web Attack – Brute Force         1507
+Web Attack – XSS                  652
+Infiltration                       36
+Web Attack – Sql Injection         21
+Heartbleed                         11
+
+number of distinct labels: 15
+labels with leading/trailing spaces: none
+
+=== 3. TIMESTAMPS ===
+first 3 raw timestamp strings:
+03/07/2017 08:55:58
+03/07/2017 08:55:58
+03/07/2017 08:56:22
+month first (default): failed=2,298,227  earliest=2017-03-07 01:00:01  latest=2017-03-07 12:59:58
+   share of rows inside 3-7 July 2017: 0.0%
+day first: failed=2,298,227  earliest=2017-07-03 01:00:01  latest=2017-07-03 12:59:58
+   share of rows inside 3-7 July 2017: 18.7%
+
+using: day first
+failed to parse (NaT): 2,298,227 of 2,827,677
+earliest: 2017-07-03 01:00:01
+latest:   2017-07-03 12:59:58
+
+rows per date:
+Timestamp
+2017-07-03    529450
+
+=== 4. LABELS PER DATE (rows) ===
+Timestamp     2017-07-03
+attack_label            
+BENIGN            529450

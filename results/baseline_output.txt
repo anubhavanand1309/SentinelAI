@@ -1,0 +1,61 @@
+loaded 2,827,677 rows
+
+=== CLEANING ===
+candidate feature columns: 77  (source_port and flow_id excluded)
+dropped rows with inf/NaN: 0
+dropped exact duplicate rows: 306,716
+
+flows per class, before -> after removing duplicates:
+  BENIGN                       2,271,122 ->  2,095,220   (92% kept)
+  DoS Hulk                       230,123 ->    172,846   (75% kept)
+  PortScan                       158,804 ->     90,694   (57% kept)
+  DDoS                           128,025 ->    128,014   (100% kept)
+  DoS GoldenEye                   10,293 ->     10,286   (100% kept)
+  FTP-Patator                      7,935 ->      5,931   (75% kept)
+  SSH-Patator                      5,897 ->      3,219   (55% kept)
+  DoS slowloris                    5,796 ->      5,385   (93% kept)
+  DoS Slowhttptest                 5,499 ->      5,228   (95% kept)
+  Bot                              1,956 ->      1,948   (100% kept)
+  Web Attack - Brute Force         1,507 ->      1,470   (98% kept)
+  Web Attack - XSS                   652 ->        652   (100% kept)
+  Infiltration                        36 ->         36   (100% kept)
+  Web Attack - Sql Injection          21 ->         21   (100% kept)
+  Heartbleed                          11 ->         11   (100% kept)
+
+=== A. ISOLATION FOREST (trained on Monday benign only) ===
+train rows: 300,000   threshold-setting rows: 150,831
+feature columns after dropping constants: 67
+alarm threshold = 99th percentile of Monday validation scores (0.6321)
+
+false-alarm rate on Tue-Fri BENIGN traffic: 1.79%
+(we aimed for 1% on Monday; a higher number here means normal behaviour drifted)
+overall on Tue-Fri:  precision 0.827   recall 0.320
+
+=== B. RANDOM FOREST (trained Tue+Wed, tested Thu+Fri) ===
+train rows: 502,906  (attacks: 202,906, benign sample: 300,000)
+Random Forest    on Thu+Fri:  false-alarm rate 0.05%   precision 0.996   recall 0.373   F1 0.543
+Isolation Forest on Thu+Fri:  false-alarm rate 2.15%   precision 0.547   recall 0.090   F1 0.154
+
+=== C. SAME RANDOM FOREST ON A RANDOM SPLIT (the misleading number) ===
+random split:  precision 0.996   recall 0.994   F1 0.995
+Compare this F1 with section B. Any gap between them comes from attacks the model has not seen.
+
+=== PER-ATTACK DETECTION RATE (share of that attack's flows that raised an alarm) ===
+                    attack  flows isolation_forest                random_forest
+                       Bot   1948             0.6%                         0.0%
+                      DDoS 128014            15.6%                        63.5%
+             DoS GoldenEye  10286             0.0% (attack seen in RF training)
+                  DoS Hulk 172846            66.6% (attack seen in RF training)
+          DoS Slowhttptest   5228             1.0% (attack seen in RF training)
+             DoS slowloris   5385            19.3% (attack seen in RF training)
+               FTP-Patator   5931             0.0% (attack seen in RF training)
+                Heartbleed     11           100.0% (attack seen in RF training)
+              Infiltration     36            41.7%                         0.0%
+                  PortScan  90694             0.0%                         0.3%
+               SSH-Patator   3219             0.0% (attack seen in RF training)
+  Web Attack - Brute Force   1470             0.0%                        76.1%
+Web Attack - Sql Injection     21             0.0%                        19.0%
+          Web Attack - XSS    652             2.5%                        83.1%
+
+Warning: attacks with only a few dozen flows (Heartbleed, Infiltration, SQL Injection)
+give very unreliable percentages. Report them with the flow count, never as a headline.
