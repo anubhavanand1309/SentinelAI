@@ -1,0 +1,87 @@
+downloading UNSW_Flow.parquet (about 183 MB)...
+rows: 2,059,415   row groups: 1   columns: 50
+
+=== COLUMNS ===
+  flow_id: int64
+  source_ip: string
+  source_port: int64
+  destination_ip: string
+  destination_port: int64
+  protocol: string
+  state: string
+  dur: double
+  sbytes: int64
+  dbytes: int64
+  sttl: int64
+  dttl: int64
+  sloss: int64
+  dloss: int64
+  service: string
+  sload: double
+  dload: double
+  spkts: int64
+  dpkts: int64
+  swin: int64
+  dwin: int64
+  stcpb: int64
+  dtcpb: int64
+  smeansz: int64
+  dmeansz: int64
+  trans_depth: int64
+  res_bdy_len: int64
+  sjit: double
+  djit: double
+  stime: int64
+  ltime: int64
+  sintpkt: double
+  dintpkt: double
+  tcprtt: double
+  synack: double
+  ackdat: double
+  is_sm_ips_ports: int64
+  ct_state_ttl: int64
+  ct_flw_http_mthd: int64
+  is_ftp_login: int64
+  ct_ftp_cmd: int64
+  ct_srv_src: int64
+  ct_srv_dst: int64
+  ct_dst_ltm: int64
+  ct_src_ltm: int64
+  ct_src_dport_ltm: int64
+  ct_dst_sport_ltm: int64
+  ct_dst_src_ltm: int64
+  attack_label: string
+  binary_label: int64
+
+label-like columns: ['attack_label', 'binary_label']
+time-like columns:  ['stime', 'ltime']
+ip-like columns:    ['source_ip', 'destination_ip']
+port-like columns:  ['source_port', 'destination_port', 'is_sm_ips_ports', 'ct_src_dport_ltm', 'ct_dst_sport_ltm']
+
+=== FIRST 3 ROWS OF THOSE COLUMNS ===
+  attack_label  binary_label       stime       ltime   source_ip destination_ip  source_port  destination_port  is_sm_ips_ports  ct_src_dport_ltm  ct_dst_sport_ltm
+0       normal             0  1421927414  1421927414  59.166.0.0  149.171.126.6         1390                53                0                 1                 1
+1       normal             0  1421927414  1421927414  59.166.0.0  149.171.126.9        33661              1024                0                 1                 1
+2       normal             0  1421927414  1421927414  59.166.0.6  149.171.126.7         1464                53                0                 2                 1
+
+=== VALUE COUNTS: attack_label ===
+attack_label
+normal            1959772
+exploits            27599
+generic             25378
+fuzzers             21795
+reconnaissance      13357
+dos                  5665
+analysis             2184
+backdoor             1983
+shellcode            1511
+worms                 171
+
+=== VALUE COUNTS: binary_label ===
+binary_label
+0    1959772
+1      99643
+
+=== stime: dtype Int64, min 1421927377, max 1424262068 ===
+
+=== ltime: dtype Int64, min 1421927414, max 1424262069 ===

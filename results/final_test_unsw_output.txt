@@ -1,0 +1,54 @@
+loaded 2,059,415 flows
+windows: 27,076  (attack windows 3,206, 11.8%)
+baseline period: before 2015-01-22 19:00:00  (8,112 windows, 469 attack)
+test period:     from 2015-01-22 19:00:00  (18,964 windows, 2,737 attack)
+
+=== DIAGNOSTICS (read before trusting any result) ===
+distinct source IPs: 43; sources with at least one attack window: 4
+busiest sources (windows, attack windows, attack share):
+             windows  attack_windows  attack_share
+source_ip                                         
+10.40.182.1     1438               0           0.0
+10.40.85.1      1437               0           0.0
+59.166.0.0      1426               0           0.0
+59.166.0.9      1426               0           0.0
+59.166.0.8      1426               0           0.0
+59.166.0.7      1426               0           0.0
+59.166.0.6      1426               0           0.0
+59.166.0.5      1426               0           0.0
+59.166.0.4      1426               0           0.0
+59.166.0.3      1426               0           0.0
+share of test-period benign windows from sources never seen in the baseline period: 2.7%
+median windows features, benign vs attack (test period):
+           n_flows  n_dst_ports  n_dst_ips  total_bytes
+is_attack                                              
+0            113.0         49.0       10.0    3187224.0
+1             23.0          8.0        8.0     382210.0
+
+rule thresholds (from baseline normal windows, with frozen floors):
+login_flood > 21.4, port_sweep > 10.0, target_hammering > 66.0, flow_flood > 319.7, web_flood > 74.4
+
+=== EACH DETECTOR AND THE UNION, test period ===
+     detector  false_alarms false_alarm_rate  precision  recall    F1
+    isolation           286            1.76%      0.770   0.350 0.481
+random_forest            36            0.22%      0.987   0.997 0.992
+        rules            91            0.56%      0.695   0.076 0.136
+        UNION           328            2.02%      0.893   0.997 0.942
+
+=== PER ATTACK CLASS (share of that class's windows flagged) ===
+        attack  windows isolation random_forest rules UNION
+      analysis       10      100%          100%    0%  100%
+      backdoor        1        0%          100%    0%  100%
+           dos        9       11%          100%    0%  100%
+      exploits     1629       15%          100%    2%  100%
+       fuzzers      547       69%          100%   13%  100%
+       generic      343       85%           99%   29%  100%
+reconnaissance      198       14%           98%    2%   98%
+
+=== INCIDENTS (union alarms; merge gap 5 min; persistence filter) ===
+ min_alarmed_minutes  incidents  per_test_day  contain_real_attack share_real episodes_detected
+                   1         78          26.0                   12      15.4%          23 of 23
+                   2         24           8.0                   12      50.0%          23 of 23
+(test period spans 3 calendar day(s))
+
+REMINDER: compare these results with the pass criteria in docs/final_test_plan.md, which was fixed in advance.

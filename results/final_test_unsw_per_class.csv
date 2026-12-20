@@ -1,0 +1,8 @@
+attack,windows,isolation,random_forest,rules,UNION
+analysis,10,100%,100%,0%,100%
+backdoor,1,0%,100%,0%,100%
+dos,9,11%,100%,0%,100%
+exploits,1629,15%,100%,2%,100%
+fuzzers,547,69%,100%,13%,100%
+generic,343,85%,99%,29%,100%
+reconnaissance,198,14%,98%,2%,98%
